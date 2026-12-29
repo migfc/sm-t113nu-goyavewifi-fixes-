@@ -4,3 +4,15 @@
 *.zip
 *.bin
 stock_rom_extracted/
+
+# Diretórios de dump (gerados dinamicamente)
+logs/tablet_dump/
+logs/upstream_tree/
+
+# Backup de patches (gerado em tempo de execução)
+patches/recovered_fixes/*.patch
+patches/recovered_fixes/*.new
+patches/recovered_fixes/RECOVERED_FIX_SUMMARY.md
+
+# Backups temporários
+backups/
