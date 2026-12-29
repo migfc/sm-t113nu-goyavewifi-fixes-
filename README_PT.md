@@ -169,32 +169,69 @@ adb connect <IP>:5555
 │       ├── p2p_diagnostic.sh          # Diagnóstico P2P
 │       └── main.sh                    # Orquestrador principal
 ├── docs/
-│   ├── WIFI_P2P.md                    # Documentação técnica P2P
-│   ├── RECOVERED_FIX.md               # Guia de correções recuperadas
-│   └── README_DOCS.md                 # Índice da documentação
+│   ├── en/                                # English documentation
+│   │   ├── WIFI_P2P.md
+│   │   ├── RECOVERED_FIX.md
+│   │   ├── SCRIPTS_GUIDE.md
+│   │   └── TEST_SUITES.md
+│   ├── pt-br/                             # Portuguese documentation
+│   │   ├── RECOVERED_FIX.md
+│   │   ├── SCRIPTS_GUIDE.md
+│   │   └── TEST_SUITES.md
+│   └── pt/                                # Portuguese (BR) - Quick Reference
+│       ├── RECOVERED_FIX.md
+│       ├── SCRIPTS_GUIDE.md
+│       └── TEST_SUITES.md
 ├── patches/
-│   ├── wifi_p2p/
-│   │   ├── wifi_configs/
-│   │   │   ├── wpa_supplicant_overlay.conf
-│   │   │   ├── p2p_supplicant_overlay.conf
-│   │   │   └── README_configs.md
-│   │   ├── sepolicy/
-│   │   │   └── wifi_p2p.te
-│   │   ├── init/
-│   │   │   └── init.sc8830.rc.patch
-│   │   └── README.md
-│   └── recovered_fixes/              # Correções recuperadas (gerado)
-│       └── .gitkeep
-├── logs/
-│   ├── .gitkeep
-│   ├── tablet_dump/                   # Dump do tablet (gerado)
-│   ├── upstream_tree/                   # Árvore upstream (gerado)
-│   ├── wifi_configs/                  # Configs extraídos do dispositivo
-│   ├── wifi_p2p_debug.log             # Logs gerados
-│   └── dmesg_wifi_p2p.log             # Logs do kernel
-├── backups/                            # Backups automáticos (runtime)
+│   └── wifi_p2p/
+│       ├── wifi_configs/
+│       │   ├── wpa_supplicant_overlay.conf
+│       │   ├── p2p_supplicant_overlay.conf
+│       │   └── README_configs.md
+│       ├── sepolicy/
+│       │   └── wifi_p2p.te
+│       ├── init/
+│       │   └── init.sc8830.rc.patch
+│       └── README.md
+├── logs/                                  # Generated logs (gitignored)
 │   └── .gitkeep
-└── .gitkeep                           # Mantém diretórios vazios
+├── backups/                               # Automatic backups (gitignored)
+│   └── .gitkeep
+└── scripts/
+    ├── tests/                             # Automated test suite
+    │   ├── run_all_tests.py
+    │   ├── test_static_and_unit.py
+    │   ├── test_integration.py
+    │   ├── test_hardware_functional.py
+    │   └── test_stress_and_regression.py
+    └── install_git_hooks.sh              # Git hooks installer
+```
+
+## Executando Testes
+
+### Executar todos os testes
+```bash
+python3 tests/run_all_tests.py
+```
+
+### Executar por categoria
+```bash
+# Testes unitários e estáticos
+python3 tests/run_all_tests.py --unit
+
+# Testes de integração (requer dispositivo)
+python3 tests/run_all_tests.py --integration
+
+# Testes de hardware
+python3 tests/run_all_tests.py --hardware
+
+# Testes de estresse
+python3 tests/run_all_tests.py --stress
+```
+
+## Instalando Git Hooks
+```bash
+./scripts/install_git_hooks.sh
 ```
 
 ## Contribuição

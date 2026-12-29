@@ -180,30 +180,41 @@ If your tablet is already working and you want to extract the applied correction
 │       ├── p2p_diagnostic.sh          # P2P diagnostic functions
 │       └── main.sh                    # Main orchestrator
 ├── docs/
-│   ├── WIFI_P2P.md                    # Technical P2P documentation
-│   ├── RECOVERED_FIX.md               # Recovered fix guide (PT-BR)
-│   ├── SCRIPTS_GUIDE.md               # Scripts documentation
+│   ├── en/                                # English documentation
+│   │   ├── WIFI_P2P.md
+│   │   ├── RECOVERED_FIX.md
+│   │   ├── SCRIPTS_GUIDE.md
+│   │   └── TEST_SUITES.md
+│   ├── pt-br/                             # Portuguese documentation
+│   │   ├── RECOVERED_FIX.md
+│   │   ├── SCRIPTS_GUIDE.md
+│   │   └── TEST_SUITES.md
+│   └── pt/                                # Portuguese (BR) - Quick Reference
+│       ├── RECOVERED_FIX.md
+│       └── SCRIPTS_GUIDE.md
 ├── patches/
-│   ├── wifi_p2p/
-│   │   ├── wifi_configs/
-│   │   │   ├── wpa_supplicant_overlay.conf
-│   │   │   ├── p2p_supplicant_overlay.conf
-│   │   │   └── README_configs.md
-│   │   ├── sepolicy/
-│   │   │   └── wifi_p2p.te
-│   │   ├── init/
-│   │   │   └── init.sc8830.rc.patch
-│   │   └── README.md
-│   └── recovered_fixes/              # Recovered fixes (generated)
-│       └── .gitkeep
-├── logs/
-│   ├── .gitkeep
-│   ├── wifi_configs/                   # Extracted device configs
-│   ├── wifi_p2p_debug.log             # Generated logs
-│   └── dmesg_wifi_p2p.log             # Kernel logs
-├── backups/                            # Automatic backups (runtime)
+│   └── wifi_p2p/
+│       ├── wifi_configs/
+│       │   ├── wpa_supplicant_overlay.conf
+│       │   ├── p2p_supplicant_overlay.conf
+│       │   └── README_configs.md
+│       ├── sepolicy/
+│       │   └── wifi_p2p.te
+│       ├── init/
+│       │   └── init.sc8830.rc.patch
+│       └── README.md
+├── logs/                                  # Generated logs (gitignored)
 │   └── .gitkeep
-```
+├── backups/                               # Automatic backups (gitignored)
+│   └── .gitkeep
+└── scripts/
+    ├── tests/                             # Automated test suite
+    │   ├── run_all_tests.py
+    │   ├── test_static_and_unit.py
+    │   ├── test_integration.py
+    │   ├── test_hardware_functional.py
+    │   └── test_stress_and_regression.py
+    └── install_git_hooks.sh              # Git hooks installer
 
 ## Development
 
@@ -212,6 +223,33 @@ If your tablet is already working and you want to extract the applied correction
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+## Testing
+
+### Run All Tests
+```bash
+python3 tests/run_all_tests.py
+```
+
+### Run by Category
+```bash
+# Unit and Static Tests (no device needed)
+python3 tests/run_all_tests.py --unit
+
+# Integration Tests (requires device connection)
+python3 tests/run_all_tests.py --integration
+
+# Hardware Functional Tests
+python3 tests/run_all_tests.py --hardware
+
+# Stress and Regression Tests
+python3 tests/run_all_tests.py --stress
+```
+
+### Install Git Hooks
+```bash
+./scripts/install_git_hooks.sh
+```
 
 ---
 
