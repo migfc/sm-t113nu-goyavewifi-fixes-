@@ -181,7 +181,7 @@ If your tablet is already working and you want to extract the applied correction
 ├── docs/
 │   ├── WIFI_P2P.md                    # Technical P2P documentation
 │   ├── RECOVERED_FIX.md               # Recovered fix guide (PT-BR)
-│   └── README_DOCS.md                 # Documentation index
+│   ├── SCRIPTS_GUIDE.md               # Scripts documentation
 ├── patches/
 │   ├── wifi_p2p/
 │   │   ├── wifi_configs/
