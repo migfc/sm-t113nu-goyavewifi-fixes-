@@ -58,6 +58,8 @@ class StaticTester:
         all_passed = True
         scripts = list(self.project_root.glob('scripts/**/*.sh'))
         scripts.extend(self.project_root.glob('scripts/*.sh'))
+        scripts.extend(self.project_root.glob('shell/**/*.sh'))
+        scripts.extend(self.project_root.glob('shell/*.sh'))
         
         for script in scripts:
             try:
@@ -93,6 +95,8 @@ class StaticTester:
         all_passed = True
         scripts = list(self.project_root.glob('scripts/**/*.sh'))
         scripts.extend(self.project_root.glob('scripts/*.sh'))
+        scripts.extend(self.project_root.glob('shell/**/*.sh'))
+        scripts.extend(self.project_root.glob('shell/*.sh'))
         
         for script in scripts:
             try:
@@ -136,6 +140,7 @@ class StaticTester:
         all_passed = True
         scripts = list(self.project_root.glob('scripts/**/*.py'))
         scripts.extend(self.project_root.glob('scripts/*.py'))
+        scripts.extend(self.project_root.glob('src/**/*.py'))
         
         for script in scripts:
             try:
@@ -279,23 +284,22 @@ class StaticTester:
         """Test backup tool structure and configuration."""
         print("\n[8] Checking backup tool structure...")
         
-        backup_script = self.project_root / 'scripts' / 'backup_configs.py'
+        # Check for backup tool in src/ structure
+        backup_script = self.project_root / 'src' / 'backup' / 'backup_service.py'
+        if not backup_script.exists():
+            backup_script = self.project_root / 'scripts' / 'backup_configs.py'
         
         if not backup_script.exists():
-            log_error("backup_configs.py not found")
+            log_error("backup tool not found (src/backup/backup_service.py)")
             return False
         
-        # Check if script is executable
-        if os.access(backup_script, os.X_OK):
-            log_pass("backup_configs.py is executable")
-        else:
-            log_warn("backup_configs.py is not executable")
+        log_pass("backup_service.py found")
         
         # Check script has required elements
         with open(backup_script, 'r') as f:
             content = f.read()
         
-        required = ['SHA', '256', 'manifest', '__main__']
+        required = ['sha256', '256', 'manifest', 'class BackupService']
         all_passed = True
         
         for req in required:
@@ -386,7 +390,7 @@ class StaticTester:
 def run_tests() -> bool:
     """Entry point for test execution."""
     script_dir = Path(__file__).parent
-    project_root = script_dir.parent
+    project_root = script_dir.parent.parent
     
     tester = StaticTester(project_root)
     return tester.run_tests()

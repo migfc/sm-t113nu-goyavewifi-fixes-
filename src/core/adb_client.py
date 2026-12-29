@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import subprocess
 from dataclasses import dataclass
-from typing import List, Optional, Sequence
+from typing import List, Optional
 
 
 @dataclass(frozen=True)
@@ -36,9 +36,6 @@ class AdbClient:
         self.serial = serial
         self.timeout = timeout
 
-    # ------------------------------------------------------------------ #
-    # Low-level execution
-    # ------------------------------------------------------------------ #
     def _base_args(self) -> List[str]:
         args = ["adb"]
         if self.serial:
@@ -60,12 +57,9 @@ class AdbClient:
             return AdbResult(124, "", "Timeout")
         except FileNotFoundError:
             return AdbResult(127, "", "adb not found")
-        except Exception as exc:  # pragma: no cover - defensive
+        except Exception as exc:
             return AdbResult(1, "", str(exc))
 
-    # ------------------------------------------------------------------ #
-    # Convenience helpers (still no business logic)
-    # ------------------------------------------------------------------ #
     def shell(self, command: str, timeout: Optional[int] = None) -> AdbResult:
         return self.run("shell", command, timeout=timeout)
 

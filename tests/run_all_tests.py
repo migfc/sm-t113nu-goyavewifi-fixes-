@@ -67,7 +67,15 @@ class TestRunner:
     
     def run_test_module(self, module_name: str, category: str) -> bool:
         """Run a test module and collect results."""
-        module_path = self.project_root / 'tests' / module_name
+        # Locate module in the new tests/ subdirectories
+        module_path = None
+        for subdir in ('unit', 'integration', 'hardware', 'stress'):
+            candidate = self.project_root / 'tests' / subdir / module_name
+            if candidate.exists():
+                module_path = candidate
+                break
+        if module_path is None:
+            module_path = self.project_root / 'tests' / module_name
         
         if not module_path.exists():
             result = TestResult(module_name, category)
@@ -78,7 +86,10 @@ class TestRunner:
         
         try:
             # Import and run the test module
-            sys.path.insert(0, str(self.project_root / 'tests'))
+            sys.path.insert(0, str(self.project_root / 'tests' / 'unit'))
+            sys.path.insert(0, str(self.project_root / 'tests' / 'integration'))
+            sys.path.insert(0, str(self.project_root / 'tests' / 'hardware'))
+            sys.path.insert(0, str(self.project_root / 'tests' / 'stress'))
             
             if module_name == 'test_static_and_unit.py':
                 import test_static_and_unit
