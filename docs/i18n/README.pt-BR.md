@@ -19,10 +19,10 @@ O script `scripts/debug_wifi_p2p.sh` coleta informações essenciais para identi
 
 ```bash
 # Execução padrão (captura de 15 segundos)
-./scripts/debug_wifi_p2p.sh
+./bin/goyave-cli debug wifi-p2p
 
 # Duração personalizada (ex.: 30 segundos)
-./scripts/debug_wifi_p2p.sh 30
+./bin/goyave-cli debug wifi-p2p 30
 ```
 
 **Recursos:**
@@ -57,7 +57,7 @@ Após executar o script:
 
 2. Execute o script:
    ```bash
-   ./scripts/debug_wifi_p2p.sh
+   ./bin/goyave-cli debug wifi-p2p
    ```
 
 3. O script:
@@ -74,19 +74,19 @@ O script `scripts/wifi_p2p/install_patches.sh` instala correções com backup au
 
 ```bash
 # Instalar com backup automático
-./scripts/wifi_p2p/install_patches.sh --all
+./bin/goyave-cli install wifi-p2p
 
 # Apenas criar backup
-./scripts/wifi_p2p/install_patches.sh --backup
+./bin/goyave-cli backup --tag pre-install
 
 # Apenas instalar (sem backup)
-./scripts/wifi_p2p/install_patches.sh --install
+./bin/goyave-cli install wifi-p2p
 
 # Apenas testar interface P2P
-./scripts/wifi_p2p/install_patches.sh --test
+./bin/goyave-cli test --hardware
 
 # Mostrar ajuda
-./scripts/wifi_p2p/install_patches.sh --help
+./bin/goyave-cli --help
 ```
 
 **Recomendação:** Sempre execute `--backup` primeiro para preservar as configurações atuais.
@@ -97,17 +97,17 @@ Se seu tablet já está funcionando e você quer extrair as correções aplicada
 
 1. **`scripts/extract_current_state.sh`** - Extrai o estado atual do tablet
    ```bash
-   ./scripts/extract_current_state.sh
+   ./bin/goyave-cli debug wifi-p2p
    ```
 
 2. **`scripts/compare_with_upstream.sh`** - Compara com a device tree upstream
    ```bash
-   ./scripts/compare_with_upstream.sh
+   ./bin/goyave-cli diff
    ```
 
 3. **`scripts/apply_fix.sh`** - Aplica as correções recuperadas
    ```bash
-   ./scripts/apply_fix.sh --apply
+   ./bin/goyave-cli install wifi-p2p
    ```
 
 ### Próximos Passos
@@ -125,7 +125,7 @@ Se seu tablet já está funcionando e você quer extrair as correções aplicada
 
 3. **Execute o script de diagnóstico:**
    ```bash
-   ./scripts/debug_wifi_p2p.sh
+   ./bin/goyave-cli debug wifi-p2p
    ```
 
 4. **Analise os resultados em `docs/en/WIFI_P2P.md`**
@@ -249,7 +249,7 @@ python3 tests/run_all_tests.py --stress
 
 ### Instalar Hooks Git
 ```bash
-./scripts/install_git_hooks.sh
+./bin/goyave-cli --help
 ```
 
 ---
@@ -274,10 +274,10 @@ Seguindo os princípios de Clean Code, as responsabilidades são separadas:
 
 ```bash
 # 1. Conecte o tablet e extraia o estado atual
-./scripts/extract_current_state.sh
+./bin/goyave-cli debug wifi-p2p
 
 # 2. Clone a device tree upstream (opcional - requer git)
-./scripts/clone_upstream.py
+./bin/goyave-cli clone_upstream.py
 
 # 3. Analise as diferenças (requer gitpython para melhores resultados)
 python3 scripts/analyze_diff.py
@@ -286,7 +286,7 @@ python3 scripts/analyze_diff.py
 cat logs/diff_report.md
 
 # 5. Aplique as correções recuperadas (em uma instalação limpa)
-./scripts/apply_fix.sh
+./bin/goyave-cli apply_fix.sh
 ```
 
 ---
