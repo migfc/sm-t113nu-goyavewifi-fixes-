@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Pull a directory tree from the device preserving metadata.
 # Usage: adb_pull_tree.sh <remote_dir> <local_dir>
 

@@ -56,8 +56,8 @@ class StaticTester:
         print("\n[1] Checking Bash script syntax (bash -n)...")
         
         all_passed = True
-        scripts = list(self.project_root.glob('scripts/**/*.sh'))
-        scripts.extend(self.project_root.glob('scripts/*.sh'))
+        scripts = list(self.project_root.glob('shell/*.sh'))
+        scripts.extend(self.project_root.glob('shell/*.sh'))
         scripts.extend(self.project_root.glob('shell/**/*.sh'))
         scripts.extend(self.project_root.glob('shell/*.sh'))
         
@@ -93,8 +93,8 @@ class StaticTester:
             return True
         
         all_passed = True
-        scripts = list(self.project_root.glob('scripts/**/*.sh'))
-        scripts.extend(self.project_root.glob('scripts/*.sh'))
+        scripts = list(self.project_root.glob('shell/*.sh'))
+        scripts.extend(self.project_root.glob('shell/*.sh'))
         scripts.extend(self.project_root.glob('shell/**/*.sh'))
         scripts.extend(self.project_root.glob('shell/*.sh'))
         
@@ -138,8 +138,8 @@ class StaticTester:
         print("\n[3] Checking Python script syntax...")
         
         all_passed = True
-        scripts = list(self.project_root.glob('scripts/**/*.py'))
-        scripts.extend(self.project_root.glob('scripts/*.py'))
+        scripts = list(self.project_root.glob('src/**/*.py'))
+        scripts.extend(self.project_root.glob('src/**/*.py'))
         scripts.extend(self.project_root.glob('src/**/*.py'))
         
         for script in scripts:
