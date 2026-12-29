@@ -1,0 +1,6 @@
+*.img
+*.tar
+*.tar.md5
+*.zip
+*.bin
+stock_rom_extracted/
