@@ -165,6 +165,6 @@ git commit -m "Add recovered patches for Wi-Fi P2P fix"
 ## Contato
 
 Para problemas técnicos, consulte:
-- `docs/WIFI_P2P.md` - Documentação técnica completa
+- `docs/en/WIFI_P2P.md` - Documentação técnica completa
 - `patches/wifi_p2p/README.md` - Guia de patches
 - Issue tracker do repositório

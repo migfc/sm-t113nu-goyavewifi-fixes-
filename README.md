@@ -128,7 +128,7 @@ If your tablet is already working and you want to extract the applied correction
    ./scripts/debug_wifi_p2p.sh
    ```
 
-4. **Analyze results in `docs/WIFI_P2P.md`**
+4. **Analyze results in `docs/en/WIFI_P2P.md`**
    - Identify AVC denied
    - Check wpa_supplicant errors
    - Analyze P2P interface status

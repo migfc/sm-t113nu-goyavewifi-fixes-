@@ -309,7 +309,7 @@ main() {
     log_info "Patches salvos em: $PATCHES_DIR"
     echo ""
     log_info "Revise os arquivos .patch gerados"
-    log_info "Atualize docs/RECOVERED_FIX.md com os detalhes"
+    log_info "Atualize docs/en/RECOVERED_FIX.md com os detalhes"
     echo ""
 }
 

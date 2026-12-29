@@ -8,6 +8,7 @@ stock_rom_extracted/
 # Diretórios de dump (gerados dinamicamente)
 logs/tablet_dump/
 logs/upstream_tree/
+logs/wifi_configs/
 
 # Backup de patches (gerado em tempo de execução)
 patches/recovered_fixes/*.patch
@@ -16,3 +17,19 @@ patches/recovered_fixes/RECOVERED_FIX_SUMMARY.md
 
 # Backups temporários
 backups/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+logs/*
+!logs/.gitkeep

@@ -257,6 +257,6 @@ adb shell svc wifi enable
 
 - `README.md` - Main documentation (English)
 - `README_PT.md` - Main documentation (Portuguese)
-- `docs/WIFI_P2P.md` - Technical P2P documentation
-- `docs/RECOVERED_FIX.md` - Recovered fix guide (PT-BR)
-- `docs/SCRIPTS_GUIDE.md` - This document
+- `docs/en/WIFI_P2P.md` - Technical P2P documentation
+- `docs/en/RECOVERED_FIX.md` - Recovered fix guide (PT-BR)
+- `docs/en/SCRIPTS_GUIDE.md` - This document

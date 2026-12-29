@@ -183,8 +183,8 @@ test_docs_exist() {
     
     local docs=(
         "README.md"
-        "docs/WIFI_P2P.md"
-        "docs/RECOVERED_FIX.md"
+        "docs/en/WIFI_P2P.md"
+        "docs/en/RECOVERED_FIX.md"
     )
     
     local errors=0
