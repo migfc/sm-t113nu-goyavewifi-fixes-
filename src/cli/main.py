@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import sys
 from pathlib import Path
 from typing import Optional
@@ -23,7 +24,20 @@ def build_parser() -> argparse.ArgumentParser:
         description="Samsung Galaxy Tab E 7.0 (SM-T113NU) management CLI",
     )
     parser.add_argument("--dry-run", action="store_true", help="Simulate without changes")
-    parser.add_argument("--verbose", action="store_true", help="Verbose output")
+
+    # Mutually exclusive verbosity group
+    verbosity = parser.add_mutually_exclusive_group()
+    verbosity.add_argument(
+        "-q", "--quiet",
+        action="store_true",
+        help="Silence all output except fatal errors (exit code only)"
+    )
+    verbosity.add_argument(
+        "-v", "--verbose",
+        action="store_true",
+        help="Show all debug output (commands, raw ADB I/O, hashes, manifest details)"
+    )
+
     parser.add_argument("--serial", default=None, help="ADB device serial")
 
     sub = parser.add_subparsers(dest="command", required=True)
@@ -147,8 +161,19 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
 
-    logger = Logger(name="goyave-cli", log_file=None)
-    adb = AdbClient(serial=args.serial)
+    quiet = getattr(args, "quiet", False)
+    verbose = getattr(args, "verbose", False)
+
+    if verbose:
+        console_level = logging.DEBUG
+    elif quiet:
+        console_level = logging.ERROR
+    else:
+        console_level = logging.INFO
+
+    log_file = Path(__file__).resolve().parents[2] / "logs" / "goyave-cli.log"
+    logger = Logger(name="goyave-cli", log_file=log_file, console_level=console_level)
+    adb = AdbClient(serial=args.serial, logger=logger.logger)
 
     dry_run = args.dry_run
 
