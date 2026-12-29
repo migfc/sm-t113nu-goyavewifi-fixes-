@@ -218,3 +218,10 @@ If your tablet is already working and you want to extract the applied correction
 ---
 
 *Made with ♥ for the Android modding community*
+
+---
+
+## Idiomas / Languages
+
+- 🇺🇸 [English README](README.md)
+- 🇧🇷 [README em Português](README_PT.md)
