@@ -168,9 +168,10 @@ If your tablet is already working and you want to extract the applied correction
 │   ├── install_patches.sh             # Patch installer with backup
 │   ├── test_connection.sh             # Connection test script
 │   ├── test_patches.sh                # Test suite script
-│   ├── extract_current_state.sh       # State extraction script
-│   ├── compare_with_upstream.sh       # Upstream comparison script
-│   ├── apply_fix.sh                   # Fix application script
+│   ├── extract_current_state.sh       # Bash: Tablet state extraction
+│   ├── clone_upstream.py              # Python: Upstream cloning
+│   ├── analyze_diff.py                # Python: Diff analysis
+│   ├── apply_fix.sh                   # Bash: Fix application
 │   └── wifi_p2p/                      # Organized modules (Clean Code)
 │       ├── config.sh                  # Configuration variables
 │       ├── logger.sh                  # Logging functions
@@ -214,6 +215,43 @@ If your tablet is already working and you want to extract the applied correction
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+---
+
+## Recovery Workflow (Extract & Compare)
+
+If your device is already working and you need to recover the applied fixes:
+
+### Architecture
+
+Following Clean Code principles, responsibilities are separated:
+
+**Bash Scripts (for ADB operations):**
+- `scripts/extract_current_state.sh` - Extracts tablet configuration via ADB
+- `scripts/apply_fix.sh` - Applies recovered fixes via ADB
+
+**Python Scripts (for analysis):**
+- `scripts/clone_upstream.py` - Clones LineageOS 14.1 device tree
+- `scripts/analyze_diff.py` - Compares and analyzes differences
+
+### Workflow
+
+```bash
+# 1. Connect tablet and extract current state
+./scripts/extract_current_state.sh
+
+# 2. Clone upstream device tree (optional - requires git)
+./scripts/clone_upstream.py
+
+# 3. Analyze differences (requires gitpython for best results)
+python3 scripts/analyze_diff.py
+
+# 4. Review generated report
+cat logs/diff_report.md
+
+# 5. Apply recovered fixes (on a clean install)
+./scripts/apply_fix.sh
+```
 
 ---
 
