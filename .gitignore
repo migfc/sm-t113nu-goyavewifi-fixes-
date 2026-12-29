@@ -1,6 +1,50 @@
+# Android binaries and images
 *.img
 *.tar
 *.tar.md5
 *.zip
 *.bin
+*.so
+*.apk
 stock_rom_extracted/
+
+# Dump directories (generated dynamically)
+logs/tablet_dump/
+logs/upstream_tree/
+logs/wifi_configs/
+
+# Backup of patches (generated at runtime)
+patches/recovered_fixes/*.patch
+patches/recovered_fixes/*.new
+patches/recovered_fixes/RECOVERED_FIX_SUMMARY.md
+
+# Temporary backups
+backups/
+
+# Python cache and tooling
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs (keep .gitkeep)
+logs/*
+!logs/.gitkeep

@@ -1,0 +1,62 @@
+# wifi_p2p.te - SELinux Policy for Wi-Fi Direct (P2P)
+# Samsung Galaxy Tab E 7.0 Wi-Fi (SM-T113NU)
+# Spreadtrum SC8830 / Android 7.1 Nougat
+#
+# Este arquivo define as permissões necessárias para o funcionamento
+# do Wi-Fi Direct/P2P no dispositivo.
+
+# ============================================
+# Permissões para wpa_supplicant no P2P
+# ============================================
+
+# Allow wpa_supplicant to communicate via netlink with kernel
+allow wpa wpa_priv_netlink socket;
+allow wpa self:netlink_route { create setpfinfo };
+
+# Permissões para criar e gerenciar interfaces de rede
+allow wifi device:chr_file { read write ioctl open getattr setattr };
+allow wifi self:netlink_route { find };
+
+# Permissões para filesystem WiFi data
+allow wpa wifi_data_file:dir { search getattr read write add_name remove_name };
+allow wpa wifi_data_file:file { create read write getattr setattr unlink };
+
+# Permissões para sockets
+allow wpa wifi_socket:dir { search };
+allow wpa wifi_socket:file { read write getattr setattr };
+
+# Permissões para P2P device control
+allow wpa p2p_device:chr_file { read write ioctl open };
+
+# ============================================
+# Permissões para netd (Network Daemon)
+# ============================================
+
+# Allow netd to manage network interfaces
+allow netd self:netlink_route { nlmsg_read nlmsg_write };
+allow netd netd_tmpfs:dir { add_name remove_name };
+allow netd netd_tmpfs:file { create write read getattr setattr unlink };
+
+# ============================================
+# Permissões para hal_wifi (HAL - Hardware Abstraction Layer)
+# ============================================
+
+# Allow HAL WiFi to access WiFi resources
+allow hal_wifi wifi_data_file:file { read write getattr };
+allow hal_wifi wifi_data_file:dir { search };
+
+# Permissões para binder (comunicação entre processos)
+allow hal_wifi servicemanager:binder { call transfer };
+allow hal_wifi hwservice_manager:service_manager { find };
+
+# ============================================
+# Permissões adicionais para compatibilidade
+# ============================================
+
+# Allow system_server to interact with WiFi
+allow system_server wifi_data_file:dir { search read getattr };
+allow system_server wifi_data_file:file { read getattr };
+
+# Permissões para log e debug
+allow wpa log_device:chr_file { read write };
+allow wpa debugfs:file { write };
