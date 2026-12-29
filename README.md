@@ -198,14 +198,11 @@ If your tablet is already working and you want to extract the applied correction
 │       └── .gitkeep
 ├── logs/
 │   ├── .gitkeep
-│   ├── tablet_dump/                   # Tablet dump (generated)
-│   ├── upstream_tree/                   # Upstream device tree (generated)
-│   ├── wifi_configs/                   # Device configs extracted
+│   ├── wifi_configs/                   # Extracted device configs
 │   ├── wifi_p2p_debug.log             # Generated logs
 │   └── dmesg_wifi_p2p.log             # Kernel logs
 ├── backups/                            # Automatic backups (runtime)
 │   └── .gitkeep
-└── .gitkeep                           # Keeps empty directories
 ```
 
 ## Development

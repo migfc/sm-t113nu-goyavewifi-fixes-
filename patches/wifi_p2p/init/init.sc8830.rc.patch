@@ -1,0 +1,39 @@
+# init.sc8830.rc.patch - Patch para inicialização P2P
+# Samsung Galaxy Tab E 7.0 Wi-Fi (SM-T113NU)
+# Spreadtrum SC8830 / Android 7.1 Nougat
+#
+# Instruções de aplicação:
+# 1. Localize o arquivo original: device/sprd/sc8830/init.sc8830.rc
+# 2. Adicione as linhas marcadas com "# ADICIONAR AQUI"
+# 3. Reempacote a ROM ou copie para /system/etc/init/
+
+# ============================================
+# P2P Interface declarations
+# ADICIONAR NO FINAL DO ARQUIVO ORIGINAL
+# ============================================
+
+# Wi-Fi Direct (P2P) Service
+service p2p_supplicant /system/bin/wpa_supplicant \
+    -Dsprdwl \
+    -iwlan0 \
+    -c/data/misc/wifi/wpa_supplicant.conf \
+    -e/data/misc/wifi/entropy_file \
+    -I/system/etc/wifi/wpa_supplicant_overlay.conf \
+    -O/data/misc/wifi/sockets \
+    -p "p2p_disabled=0 p2p_search_delay=100"
+    
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    user wifi
+    group wifi inet net_raw net_admin
+    disabled
+    oneshot
+
+# P2P Interface creation trigger
+on property:wifi.p2p.device_found=true
+    exec - -- /system/bin/wpa_cli -i wlan0 p2p_find
+
+# P2P Interface cleanup on shutdown
+on property:sys.shutdown=1
+    exec - -- /system/bin/wpa_cli -i wlan0 p2p_stop_disc
+    exec - -- /system/bin/wpa_cli -i p2p0 ifremove p2p0
