@@ -5,17 +5,17 @@
 *.bin
 stock_rom_extracted/
 
-# Diretórios de dump (gerados dinamicamente)
+# Dump directories (generated dynamically)
 logs/tablet_dump/
 logs/upstream_tree/
 logs/wifi_configs/
 
-# Backup de patches (gerado em tempo de execução)
+# Backup of patches (generated at runtime)
 patches/recovered_fixes/*.patch
 patches/recovered_fixes/*.new
 patches/recovered_fixes/RECOVERED_FIX_SUMMARY.md
 
-# Backups temporários
+# Temporary backups
 backups/
 
 # Python cache
