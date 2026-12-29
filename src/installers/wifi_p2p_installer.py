@@ -49,6 +49,14 @@ class WifiP2PInstaller:
         backup_dir = self.backup_service.backup_files(self._critical_files(), tag=backup_tag)
 
         self.logger.step("Pushing fix files")
+        if not dry_run and self._is_read_only():
+            self.logger.error("The /system partition is read-only and cannot be modified.")
+            self.logger.error("Solution: boot into TWRP recovery, enable 'Mount system' as")
+            self.logger.error("read-write, or remount via: adb shell mount -o remount,rw /system")
+            self.logger.error("Make sure 'adb root' is active before running install.")
+            self.logger.warn("Aborting install (no changes made to the device).")
+            return False
+
         for src_file in sorted(source_dir.glob("*.conf")):
             remote = f"{DEVICE_SYSTEM_ETC_WIFI}/{src_file.name}"
             if dry_run:
@@ -56,9 +64,7 @@ class WifiP2PInstaller:
                 continue
             result = self.adb.push(str(src_file), remote)
             if not result.ok:
-                self.logger.error(f"Push failed for {src_file.name}: {result.output}")
-                self.logger.warn("Rolling back")
-                self.restore_service.restore_from(backup_dir)
+                self._handle_push_failure(src_file.name, result.output, backup_dir)
                 return False
             self.logger.success(f"Pushed {src_file.name}")
 
@@ -71,6 +77,21 @@ class WifiP2PInstaller:
 
         self.logger.success("Installation completed successfully")
         return True
+
+    def _is_read_only(self) -> bool:
+        """Check if /system partition is mounted read-only."""
+        result = self.adb.shell("mount | grep ' /system ' | grep -q 'ro ' && echo ro")
+        return result is not None and "ro" in result.stdout
+
+    def _handle_push_failure(self, filename: str, adb_output: str, backup_dir: Path) -> None:
+        """Handle push failure with clear error messages and rollback."""
+        self.logger.error(f"Push failed for {filename}:")
+        self.logger.error(f"  ADB output: {adb_output}")
+        self.logger.error("The /system partition is likely read-only.")
+        self.logger.error("This normally requires TWRP recovery to modify system files.")
+        self.logger.warn("Attempting automatic rollback...")
+        self.restore_service.restore_from(backup_dir, dry_run=False)
+        self.logger.error("Rollback completed (or also failed if /system is read-only)")
 
     def _health_check(self) -> bool:
         """Basic post-install validation."""

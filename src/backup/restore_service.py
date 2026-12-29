@@ -44,6 +44,9 @@ class RestoreService:
             result = self.adb.push(str(local_path), entry.remote_path)
             if not result.ok:
                 self.logger.error(f"Failed to push {entry.remote_path}: {result.output}")
+                if "read-only" in result.output.lower():
+                    self.logger.error("The /system partition is read-only.")
+                    self.logger.error("This requires TWRP recovery to modify system files.")
                 all_ok = False
                 continue
             self.logger.success(f"Restored {entry.remote_path}")
